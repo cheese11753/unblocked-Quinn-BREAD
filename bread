@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Hub | Unblocked</title>
+    <style>
+        /* CSS: The "Look and Feel" */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --text: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h1 { margin: 0; color: var(--accent); }
+
+        /* Game Player Area */
+        #player-container {
+            width: 90%;
+            max-width: 800px;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            margin-bottom: 2rem;
+            border: 3px solid var(--accent);
+            border-radius: 8px;
+            display: none; /* Hidden until a game is picked */
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Game Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1000px;
+            padding-bottom: 50px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .game-card img {
+            width: 100%;
+            border-radius: 5px;
+            background: #334155;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .game-card p { margin-top: 10px; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ARCADE<span>HUB</span></h1>
+        <p>Select a game to start playing</p>
+    </header>
+
+    <div id="player-container">
+        <iframe id="game-frame" src=""></iframe>
+    </div>
+
+    <div class="grid" id="game-grid">
+        <div class="game-card" onclick="loadGame('https://www.google.com/logos/2010/pacman10-i.html')">
+            <img src="https://via.placeholder.com/150/38bdf8/ffffff?text=Pacman" alt="Game 1">
+            <p>Pacman</p>
+        </div>
+
+        <div class="game-card" onclick="loadGame('https://playtictactoe.org/')">
+            <img src="https://via.placeholder.com/150/38bdf8/ffffff?text=TicTacToe" alt="Game 2">
+            <p>Tic-Tac-Toe</p>
+        </div>
+
+        <div class="game-card" onclick="loadGame('https://2048game.com/')">
+            <img src="https://via.placeholder.com/150/38bdf8/ffffff?text=2048" alt="Game 3">
+            <p>2048</p>
+        </div>
+        
+        </div>
+
+    <script>
+        // JS: The Logic
+        function loadGame(url) {
+            const container = document.getElementById('player-container');
+            const frame = document.getElementById('game-frame');
+            
+            // Show the player and set the source
+            container.style.display = 'block';
+            frame.src = url;
+
+            // Scroll smoothly to the player
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
